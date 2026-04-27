@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Acceso al sistema 💖</title>
+
+<style>
+body{
+    background:black;
+    color:#00ffcc;
+    font-family:monospace;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+    overflow:hidden;
+}
+
+#terminal{
+    width:90%;
+    max-width:550px;
+    background:#111;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 25px #00ffcc;
+    position:relative;
+    z-index:2;
+}
+
+/* corazones flotando */
+.corazon{
+    position:absolute;
+    color:red;
+    animation:flotar 5s linear infinite;
+    font-size:20px;
+}
+
+@keyframes flotar{
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+
+</head>
+<body>
+
+<div id="terminal"></div>
+
+<audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+
+let nombre = "Gerson 💖";
+
+let texto = [
+"> Iniciando sistema...",
+"> Verificando usuario...",
+"> Usuario detectado: " + nombre,
+"> Acceso concedido 💖",
+"",
+"if (tu == '" + nombre + "') {",
+"    console.log('Eres lo mejor de mi vida ❤️');",
+"    console.log('Contigo todo tiene sentido');",
+"    console.log('Te amo muchísimo 💘');",
+"}",
+"",
+"> Ejecutando mensaje especial..."
+];
+
+let mensajeFinal = "Gerson... te quiero mucho, a pasitos de tortuga 🐢💖";
+
+let i = 0;
+let j = 0;
+let terminal = document.getElementById("terminal");
+
+function escribir(){
+    if(i < texto.length){
+        if(j < texto[i].length){
+            terminal.innerHTML += texto[i][j];
+            j++;
+            setTimeout(escribir, 35);
+        } else {
+            terminal.innerHTML += "<br>";
+            i++;
+            j = 0;
+            setTimeout(escribir, 200);
+        }
+    } else {
+        escribirMensajeFinal();
+    }
+}
+
+function escribirMensajeFinal(){
+    terminal.innerHTML += "<br><br>";
+    let k = 0;
+
+    function escribirLento(){
+        if(k < mensajeFinal.length){
+            terminal.innerHTML += mensajeFinal[k];
+            k++;
+            setTimeout(escribirLento, 80); // más lento para efecto especial
+        }
+    }
+
+    escribirLento();
+}
+
+// corazones
+function crearCorazon(){
+    let corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "❤️";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.fontSize = (Math.random()*20+10) + "px";
+    document.body.appendChild(corazon);
+
+    setTimeout(()=>{ corazon.remove(); }, 5000);
+}
+
+setInterval(crearCorazon, 500);
+
+escribir();
+
+</script>
+
+</body>
+</html>
